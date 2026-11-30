@@ -1,6 +1,7 @@
 import { getProductos } from "@/lib/api";
 
 import { getUser } from "@/lib/auth";
+
 import { redirect } from "next/navigation";
 
 
