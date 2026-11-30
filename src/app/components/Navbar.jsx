@@ -1,6 +1,7 @@
 'use client'
 
 import Link from "next/link"
+import { logoutAction } from "../actions"
 
 
 export default function Navbar(){
@@ -20,10 +21,15 @@ export default function Navbar(){
                     <div>
                         <p>Hola Tomas</p>
                     </div>
-                    <div>
-                        <Link href={'/inicio'}>Cerrar Sesion</Link>
-                    </div>
+                    <button
+                    onClick={logoutAction}
+                    className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/20 transition-colors"
+                    >
+                    <span>🚪</span>
+                    Cerrar Sesión
+                  </button>
                 </div>
+                
                 ):(
                 <div>
                     <div>

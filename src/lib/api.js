@@ -70,9 +70,22 @@ async function create(path, body) {
     headers: await authHeaders(),
     body: JSON.stringify(body),
   });
-  if (!res.ok) throw new Error(`Error ${res.status} al crear en ${path}`);
+  if (!res.ok) {
+    // Lee el detalle exacto que manda Django (ej. {"password": ["Esta contraseña es muy común."]})
+    const errorData = await res.json().catch(() => ({}));
+    console.log("DETALLE DEL 400 DE DJANGO:", errorData);
+    const mensaje = Object.entries(errorData)
+      .map(([campo, errores]) => `${campo}: ${Array.isArray(errores) ? errores.join(", ") : errores}`)
+      .join(" | ");
+
+    throw new Error(mensaje || `Error ${res.status} al crear en ${path}`);
+  }
+
   return res.json();
 }
+
+
+
 
 // PATCH estándar para editar registros
 async function update(path, id, body) {
@@ -98,6 +111,7 @@ async function postAction(path, id, actionName, body = {}) {
 
 
 //Auth
-export const loginUsuario = (credenciales) => create(ENDPOINTS.token, credenciales )
+export const loginUsuario = (credenciales) => create(ENDPOINTS.login, credenciales )
 
 export const getProductos=()=> list(ENDPOINTS.productosGet)
+export const createCliente=(data)=> create(ENDPOINTS.cliente, data)
