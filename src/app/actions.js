@@ -32,7 +32,7 @@ export async function loginAction(credenciales){
   }catch(error){
     return { error: error.message || "Error al iniciar sesion"}
   }
-  redirect("/productos")
+  redirect("/")
 }
 
 export async function logoutAction() {

@@ -7,7 +7,7 @@ export default async function LoginPage() {
   const user = await getUser();
 
   if (user) {
-    redirect("/productos");
+    redirect("/inicio");
   }
 
   return <RegisterForm />;
