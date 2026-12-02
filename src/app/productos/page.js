@@ -1,40 +1,35 @@
-import { getProductos } from "@/lib/api";
-
-import { getUser } from "@/lib/auth";
-
-import { redirect } from "next/navigation";
+import { getProductos, getListaDeseos } from "@/lib/api";
+import { getUser } from "@/lib/auth-sever";
+import CardProduct from "../components/CardProduct";
 
 
 export default async function ProductosPage() {
   const user = await getUser();
 
-  let datos = null;
-  let error = null;
-
-  if (!user) redirect("/login");
+  let productos = []
+  let deseos = []
+  let error = null
   
   try {
     // Se ejecuta en el servidor, lee la cookie de auth.js y llama a Django
-    datos = await getProductos();
+    const [resProductos, resDeseos]= await Promise.all([
+      getProductos(),
+      user? getListaDeseos() : Promise.resolve([])
+    ]);
+    productos = resProductos?.results ?? resProductos ?? []
+    deseos= resDeseos?.result ?? resDeseos ?? []
   } catch (err) {
     error = err.message;
   }
+  const idsEnDeseos = new Set(deseos.map((item) => item.producto.id));
 
-  return (
-    <div style={{ padding: "2rem", fontFamily: "monospace" }}>
-      <h1>Prueba de conexión Django + Next.js</h1>
+ return (
+    <div  className="grid grid-cols-3 gap-4" style={{ padding: "2rem", fontFamily: "monospace" }}>
+      {error && <p>Error: {error}</p>}
 
-      {error && (
-        <p style={{ color: "red" }}>
-          <strong>Falló:</strong> {error}
-        </p>
-      )}
-
-      {datos && (
-        <pre style={{ background: "#111", color: "#0f0", padding: "1rem" }}>
-          {JSON.stringify(datos, null, 2)}
-        </pre>
-      )}
+      {productos?.map((producto) => (
+        <CardProduct key={producto.id} producto={producto} yaAgregado = {idsEnDeseos.has(producto.id)}/>
+      ))}
     </div>
   );
 }
