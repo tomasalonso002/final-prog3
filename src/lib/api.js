@@ -1,36 +1,36 @@
-import { getToken } from "@/lib/auth";
+import "server-only";
+import { getToken } from "./auth-sever";
 
-export const API_URL = process.env.NEXT_PUBLIC_API_URL
 
+export const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 export const ENDPOINTS = {
-    
-    //Authentication
-    login:"api/token/",
-    refresh:"api/token/refresh/",
-    
-    //Usuarios
-    cliente: "api/usuarios/cliente/",
-    clienteGet: "api/usuarios/cliente-get/",
-    vendedor: "api/usuarios/vendedor/",
-    vendedorGet:"api/usuarios/vendedor-get/",
-    listaDeseos:"api/usuarios/lista-deseos/",
-    listaDeseosGet:"api/usuarios/lista-deseos-get/",
+  // Authentication
+  login: "api/token/",
+  refresh: "api/token/refresh/",
 
-    //Catalogo
-    categorias: "api/catalogo/categoria/",
-    categoriasGet: "api/catalogo/categoria-get/",
-    marcas:"api/catalogo/marca/",
-    marcasGet:"api/catalogo/marca-get/",
-    productos:"api/catalogo/producto/",
-    productosGet:"api/catalogo/producto-get/",
-    
-    //Ventas
-    venta: "api/ventas/venta/",
-    ventaGet:"api/ventas/venta-get/",
-    detalleVenta:"api/ventas/detalle-venta/",
-    detalleVentaGet:"api/ventas/detalle-venta-get/"
-}
+  // Usuarios
+  cliente: "api/usuarios/cliente/",
+  clienteGet: "api/usuarios/cliente-get/",
+  vendedor: "api/usuarios/vendedor/",
+  vendedorGet: "api/usuarios/vendedor-get/",
+  listaDeseos: "api/usuarios/lista-deseos/",
+  listaDeseosGet: "api/usuarios/lista-deseos-get/",
+
+  // Catalogo
+  categorias: "api/catalogo/categoria/",
+  categoriasGet: "api/catalogo/categoria-get/",
+  marcas: "api/catalogo/marca/",
+  marcasGet: "api/catalogo/marca-get/",
+  productos: "api/catalogo/producto/",
+  productosGet: "api/catalogo/producto-get/",
+
+  // Ventas
+  venta: "api/ventas/venta/",
+  ventaGet: "api/ventas/venta-get/",
+  detalleVenta: "api/ventas/detalle-venta/",
+  detalleVentaGet: "api/ventas/detalle-venta-get/",
+};
 
 async function authHeaders(extra = {}) {
   const token = await getToken();
@@ -40,7 +40,6 @@ async function authHeaders(extra = {}) {
     ...extra,
   };
 }
-
 
 // GET con soporte automático de paginación DRF
 async function list(path) {
@@ -71,7 +70,6 @@ async function create(path, body) {
     body: JSON.stringify(body),
   });
   if (!res.ok) {
-    // Lee el detalle exacto que manda Django (ej. {"password": ["Esta contraseña es muy común."]})
     const errorData = await res.json().catch(() => ({}));
     console.log("DETALLE DEL 400 DE DJANGO:", errorData);
     const mensaje = Object.entries(errorData)
@@ -83,9 +81,6 @@ async function create(path, body) {
 
   return res.json();
 }
-
-
-
 
 // PATCH estándar para editar registros
 async function update(path, id, body) {
@@ -109,9 +104,14 @@ async function postAction(path, id, actionName, body = {}) {
   return res.json();
 }
 
+// Auth
+export const loginUsuario = (credenciales) => create(ENDPOINTS.login, credenciales);
+export const createCliente = (data) => create(ENDPOINTS.cliente, data);
 
-//Auth
-export const loginUsuario = (credenciales) => create(ENDPOINTS.login, credenciales )
+// Lista de deseos
+export const addListaDeseos = (productoId) => create(ENDPOINTS.listaDeseos, { producto: productoId });
+export const getListaDeseos = () => list(ENDPOINTS.listaDeseosGet);
+export const removeListaDeseos = (productoId) => postAction(ENDPOINTS.listaDeseos, productoId, "eliminado_logico");
 
-export const getProductos=()=> list(ENDPOINTS.productosGet)
-export const createCliente=(data)=> create(ENDPOINTS.cliente, data)
+// Productos
+export const getProductos = () => list(ENDPOINTS.productosGet);

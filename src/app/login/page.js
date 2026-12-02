@@ -1,4 +1,4 @@
-import { getUser } from "@/lib/auth";
+import { getUser } from "@/lib/auth-sever";
 import { redirect } from "next/navigation";
 import LoginForm from "../components/LoginForm";
 

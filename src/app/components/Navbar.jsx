@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { logoutAction } from "../actions"
-import { getUser } from "@/lib/auth"
+import { getUser } from "@/lib/auth-sever";
 
 
 export default async function Navbar(){
