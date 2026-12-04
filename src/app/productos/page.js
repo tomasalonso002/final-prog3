@@ -24,7 +24,7 @@ export default async function ProductosPage() {
   const idsEnDeseos = new Set(deseos.map((item) => item.producto.id));
 
  return (
-    <div  className="grid grid-cols-3 gap-4" style={{ padding: "2rem", fontFamily: "monospace" }}>
+    <div  className="grid grid-cols-3 gap-4 bg-white" style={{ padding: "2rem", fontFamily: "monospace" }}>
       {error && <p>Error: {error}</p>}
 
       {productos?.map((producto) => (

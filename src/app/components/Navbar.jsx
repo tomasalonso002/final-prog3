@@ -26,6 +26,9 @@ export default async function Navbar(){
                         <Link href={'/carrito'}>Carrito</Link>
                     </div>
                     <div className="p-3 cursor-pointer hover:bg-zinc-900 hover:text-orange-500">
+                        <Link href={'productos/deseos'}>Lista Deseos</Link>
+                    </div>
+                    <div className="p-3 cursor-pointer hover:bg-zinc-900 hover:text-orange-500">
                         <Link href={'/miscompras'}>Mis Compras</Link>
                     </div>
                 </div>
