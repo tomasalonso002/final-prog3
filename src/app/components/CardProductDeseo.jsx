@@ -1,3 +1,4 @@
+import ButtonAddCarrito from "./ButtonAddCarrito";
 import ButtonAddListaDeseo from "./buttonAddListaDeseo";
 
 export default function CardProductDeseo({ producto, yaAgregado }) {
@@ -31,10 +32,8 @@ export default function CardProductDeseo({ producto, yaAgregado }) {
           productoId={producto.id}
           yaAgregado={yaAgregado}
         />
+        <ButtonAddCarrito producto={producto}/>
 
-        <button className="rounded-lg bg-orange-600 px-4 py-2 text-white font-medium hover:bg-orange-700 transition">
-          Add Carrito 🛒
-        </button>
       </div>
 
 
