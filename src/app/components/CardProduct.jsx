@@ -1,6 +1,7 @@
 
 import { getUser } from "@/lib/auth-sever";
 import ButtonAddListaDeseo from "./buttonAddListaDeseo";
+import ButtonAddCarrito from "./ButtonAddCarrito";
 
 export default async function CardProduct({producto, yaAgregado}){
       const user = await getUser();
@@ -13,7 +14,7 @@ export default async function CardProduct({producto, yaAgregado}){
         {user?.role === "cliente" && (
             <div className="flex flex-col">
                 <ButtonAddListaDeseo productoId={producto.id} yaAgregado={yaAgregado} />
-                <button className="text-black text-2xl">🛒</button>
+                <ButtonAddCarrito producto={producto}/>
             </div>
         )}
         </div>
