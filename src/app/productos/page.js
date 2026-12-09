@@ -1,35 +1,41 @@
 import { getProductos, getListaDeseos } from "@/lib/api";
 import { getUser } from "@/lib/auth-sever";
-import CardProduct from "../components/CardProduct";
-
+import ListaProductos from "../components/ListaProductos";
 
 export default async function ProductosPage() {
   const user = await getUser();
 
-  let productos = []
-  let deseos = []
-  let error = null
+  let productos = [];
+  let deseos = [];
+  let error = null;
   
   try {
-    // Se ejecuta en el servidor, lee la cookie de auth.js y llama a Django
-    const [resProductos, resDeseos]= await Promise.all([
+    const [resProductos, resDeseos] = await Promise.all([
       getProductos(),
-      user? getListaDeseos() : Promise.resolve([])
+      user ? getListaDeseos() : Promise.resolve([])
     ]);
-    productos = resProductos?.results ?? resProductos ?? []
-    deseos= resDeseos?.result ?? resDeseos ?? []
+    productos = resProductos?.results ?? resProductos ?? [];
+    deseos = resDeseos?.results ?? resDeseos ?? [];
   } catch (err) {
     error = err.message;
   }
-  const idsEnDeseos = new Set(deseos.map((item) => item.producto.id));
 
- return (
-    <div  className="grid grid-cols-3 gap-4 bg-white" style={{ padding: "2rem", fontFamily: "monospace" }}>
-      {error && <p>Error: {error}</p>}
+  // Convertimos a array plano para pasarlo al Client Component
+  const idsDeseosArray = deseos.map((item) => item.producto?.id ?? item.producto);
 
-      {productos?.map((producto) => (
-        <CardProduct key={producto.id} producto={producto} yaAgregado = {idsEnDeseos.has(producto.id)}/>
-      ))}
+  return (
+    <div className="bg-white min-h-screen">
+      {error && (
+        <div className="m-6 p-4 bg-red-50 border border-red-200 text-red-600 rounded-xl text-sm">
+          Error: {error}
+        </div>
+      )}
+
+      <ListaProductos 
+        productos={productos} 
+        idsDeseosArray={idsDeseosArray}
+        user={user}
+      />
     </div>
   );
 }

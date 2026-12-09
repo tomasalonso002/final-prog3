@@ -130,3 +130,9 @@ export const removeListaDeseos = (productoId) => postAction(ENDPOINTS.listaDeseo
 // Productos
 export const getProductos = () => list(ENDPOINTS.productosGet);
 export const getProductoById = (id) => retrieve(ENDPOINTS.productosGet, id);
+
+// Marcas
+export const getMarcas = () => list(ENDPOINTS.marcasGet)
+
+// Categorias
+export const getCategorias = () => list(ENDPOINTS.categoriasGet)

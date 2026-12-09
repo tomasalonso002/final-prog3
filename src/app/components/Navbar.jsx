@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { logoutAction } from "../actions"
+import { logoutAction } from "../actions/actions"
 import { getUser } from "@/lib/auth-sever";
 
 
