@@ -10,7 +10,7 @@ export default function CardProductDeseo({ producto, yaAgregado }) {
         <a href={`/productos/${producto.id}`}>
           <img
             className="w-full h-full object-cover"
-            src={producto.imagen || "/img/card-left.jpg"}
+            src={`${producto.imagen_url}`}
             alt={producto.nombre}
           />
         </a>

@@ -64,6 +64,7 @@ export function addProductoCarrito(producto){
                 id: producto.id,
                 nombre: producto.nombre,
                 precio: Number(producto.precio_lista),
+                imagen_url: producto.imagen_url,
                 cantidad: 1
             }
         ]

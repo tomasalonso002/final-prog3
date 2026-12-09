@@ -41,6 +41,20 @@ async function authHeaders(extra = {}) {
   };
 }
 
+// GET para un solo registro por ID (Detail)
+async function retrieve(path, id) {
+  const res = await fetch(`${API_URL}${path}${id}/`, {
+    headers: await authHeaders(),
+    cache: "no-store",
+  });
+  
+  if (res.status === 404) return null; // Si no existe, devolvemos null limpiamente
+  if (!res.ok) throw new Error(`Error ${res.status} al obtener detalle en ${path}`);
+  
+  return res.json();
+}
+
+
 // GET con soporte automático de paginación DRF
 async function list(path) {
   const headers = await authHeaders();
@@ -115,3 +129,4 @@ export const removeListaDeseos = (productoId) => postAction(ENDPOINTS.listaDeseo
 
 // Productos
 export const getProductos = () => list(ENDPOINTS.productosGet);
+export const getProductoById = (id) => retrieve(ENDPOINTS.productosGet, id);

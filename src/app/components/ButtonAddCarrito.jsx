@@ -25,7 +25,7 @@ return (
       ${
         agregado
           ? "bg-green-50 text-green-600 border border-green-200 hover:bg-green-100"
-          : "bg-violet-600 text-white hover:bg-violet-700 shadow-sm"
+          : "bg-orange-600 text-white hover:bg-orange-700 shadow-sm"
       }
     `}
   >
