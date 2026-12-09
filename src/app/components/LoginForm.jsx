@@ -4,7 +4,7 @@ import { useState } from "react"
 
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { loginAction } from "../actions"
+import { loginAction } from "../actions/actions"
 import { loginSchema } from "../validacion/loginSchema"
 
 export default function LoginForm(){

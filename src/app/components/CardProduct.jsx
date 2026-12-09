@@ -1,11 +1,9 @@
 
-import { getUser } from "@/lib/auth-sever";
 import ButtonAddListaDeseo from "./buttonAddListaDeseo";
 import ButtonAddCarrito from "./ButtonAddCarrito";
 import Link from "next/link";
 
-export default async function CardProduct({producto, yaAgregado}){
-      const user = await getUser();
+export default  function CardProduct({producto, yaAgregado, user}){
         return(
     <div className="w-full max-w-sm bg-neutral-primary-soft p-6 border border-default border-zinc-700 rounded-base shadow-xs">
         <div className="flex justify-between">
