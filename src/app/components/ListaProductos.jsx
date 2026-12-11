@@ -42,7 +42,7 @@ export default function ListaProductos({ productos = [], idsDeseosArray = [], us
     }
 
     return (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 bg-white p-6 md:p-8">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 bg-white p-6 md:p-8">
             {productosFiltrados.map((producto) => (
                 <CardProduct
                     key={producto.id}
