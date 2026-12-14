@@ -39,9 +39,11 @@ export default async function CardProductDetail({ producto, yaAgregado }) {
                     {/* Contenedor de Imagen */}
                     <div className="relative w-full md:w-1/2 bg-orange-50/40 flex items-center justify-center p-6 md:p-10 border-b md:border-b-0 md:border-r border-orange-100">
                         {/* Botón flotante de Lista de Deseos */}
+                        {user?.role === "cliente" && (
                         <div className="absolute top-4 right-4 z-10">
                             <ButtonAddListaDeseo productoId={producto.id} yaAgregado={yaAgregado} />
                         </div>
+                        )}
 
                         <img 
                             src={`${producto.imagen_url}`}
