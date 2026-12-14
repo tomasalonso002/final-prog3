@@ -50,15 +50,12 @@ export default async function Navbar(){
                             <path fillRule="evenodd" d="M4.146 8.354a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L5.707 7.5H14.5a.5.5 0 0 1 0 1H5.707l2.147 2.146a.5.5 0 0 1-.708.708z"/>
                         </svg>
                     </div>
-                    <div className="p-3 cursor-pointer text-white hover:bg-zinc-900 hover:text-orange-500">
-                        <Link href={'/register'}>Registrarse</Link>
-                    </div>
                 </div>
             ):(
                 <div  className="flex justify-center gap-3">
                 <div className="w-full">
                     <button onClick={logoutAction}
-                        className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/20 transition-colors"
+                        className="w-full flex items-center justify-center cursor-pointer gap-2 px-3 py-2 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-900/20 transition-colors"
                     >
                         <svg xmlns="http://www.w3.org/2000/svg"width="16"height="16"fill="currentColor"className="bi bi-indent"viewBox="0 0 16 16">
                             <path fillRule="evenodd" d="M3 8a.5.5 0 0 1 .5-.5h6.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H3.5A.5.5 0 0 1 3 8"/>
