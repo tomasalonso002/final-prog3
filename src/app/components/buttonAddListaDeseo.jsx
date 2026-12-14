@@ -41,7 +41,7 @@ export default function ButtonAddListaDeseo({ productoId, yaAgregado = false }) 
         onClick={handleToggleDeseo}
         disabled={isPending} // Solo se deshabilita mientras carga, no cuando ya está agregado
         title={agregado ? "Quitar de lista de deseos" : "Agregar a lista de deseos"}
-        className={`transition-all duration-300 ease-in-out
+        className={`transition-all duration-300 ease-in-out cursor-pointer
           transform hover:scale-110 active:scale-90
           disabled:cursor-not-allowed
           ${agregado ? "text-orange-500" : "text-gray-500"}

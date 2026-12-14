@@ -22,6 +22,7 @@ return (
       text-xs font-semibold
       transition-all duration-200
       active:scale-95
+      cursor-pointer
       ${
         agregado
           ? "bg-green-50 text-green-600 border border-green-200 hover:bg-green-100"
