@@ -136,3 +136,11 @@ export const getMarcas = () => list(ENDPOINTS.marcasGet)
 
 // Categorias
 export const getCategorias = () => list(ENDPOINTS.categoriasGet)
+
+//Clientes
+export const getClientes = () => list(ENDPOINTS.clienteGet)
+export const getClienteById = (id)=> retrieve(ENDPOINTS.clienteGet, id)
+
+//Ventas
+export const getVentas = ()=> list(ENDPOINTS.ventaGet)
+export const getDetalleVenta = () => list(ENDPOINTS.detalleVentaGet)
