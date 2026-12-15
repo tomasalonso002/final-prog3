@@ -13,10 +13,6 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "gemini.google.com",
-      },
-      {
-        protocol: "https",
         hostname: "media.mercado.com.ar",
       },
       {
