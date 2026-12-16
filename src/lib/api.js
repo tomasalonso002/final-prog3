@@ -144,3 +144,5 @@ export const getClienteById = (id)=> retrieve(ENDPOINTS.clienteGet, id)
 //Ventas
 export const getVentas = ()=> list(ENDPOINTS.ventaGet)
 export const getDetalleVenta = () => list(ENDPOINTS.detalleVentaGet)
+export const postVenta = (data) => create(ENDPOINTS.venta, data)
+export const postDetalleVenta = (data) => create(ENDPOINTS.detalleVenta, data)

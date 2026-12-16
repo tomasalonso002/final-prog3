@@ -1,5 +1,36 @@
-export default  function CardCompra({compra}){
+import { getDetalleVenta, getProductos } from "@/lib/api"
+
+export default async function CardCompra({compra}){
+
+const [resDetalles, resProductos] = await Promise.all([
+    getDetalleVenta(),
+    getProductos(),
+]);
+
+const listaDetalles = Array.isArray(resDetalles)
+    ? resDetalles
+    : resDetalles?.results || resDetalles?.detalles || [];
+
+const listaProductos = Array.isArray(resProductos)
+    ? resProductos
+    : resProductos?.results || resProductos?.productos || [];
+
+// Mapa rápido id -> producto para no hacer .find() dentro de cada iteración
+const productosPorId = new Map(listaProductos.map((p) => [p.id, p]));
+
+const detalleCompra = listaDetalles.filter(
+    (detalle) => (detalle.venta?.id ?? detalle.venta) === compra.id
+);
+
+const total = detalleCompra.reduce((acc, detalle) => {
+    const prod = productosPorId.get(detalle.producto);
+    const precio = Number(prod?.precio_lista || 0);
+    const unidades = Number(detalle.unidades || 1);
+    return acc + precio * unidades;
+}, 0);
+    console.log(detalleCompra)
     return(
+      
 <div className="flex flex-col justify-between gap-4 rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition-all hover:border-orange-300 hover:shadow-md sm:flex-row sm:items-center">
       {/* Columna 1: Identificación y factura */}
       <div>
@@ -20,7 +51,7 @@ export default  function CardCompra({compra}){
           {compra.estado}
         </span>
         <p className="mt-1 text-lg font-bold text-gray-900">
-          Total: <span className="text-orange-600">${compra.total}3000</span>
+          Total: <span className="text-orange-600">${total}</span>
         </p>
       </div>
 

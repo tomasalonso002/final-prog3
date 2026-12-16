@@ -2,10 +2,16 @@
 import { useEffect, useState } from "react";
 import { getCarrito, removeProductoCarrito, clearCarrito } from "@/lib/carrito";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { finalizarCompraAction } from "../actions/carritoActions";
 
 export default function CarritoPage() {
     const [items, setItems] = useState([]);
     const [cargando, setCargando] = useState(true);
+    const [procesando, setProcesando] = useState(false)
+    const [error, setError] = useState(null)
+    const [exito, setExito] = useState(null);
+    const router = useRouter()
 
     useEffect(() => {
         setItems(getCarrito() || []);
@@ -26,6 +32,32 @@ export default function CarritoPage() {
         (acc, item) => acc + item.precio * item.cantidad,
         0
     );
+
+    const handleFinalizarCompra = async () => {
+        if (items.length === 0) return;
+
+        setProcesando(true);
+        setError(null);
+        setExito(null)
+
+
+        const resultado = await finalizarCompraAction(items);
+
+        if (!resultado.ok) {
+            setError(resultado.error || "No se pudo realizar la compra.");
+            setProcesando(false);
+            return;
+        }
+
+        clearCarrito();
+        setItems([]);
+        setProcesando(false);
+        setExito(`¡Compra exitosa! Orden #${resultado.venta?.nro_factura}`)
+        setTimeout(() => {
+            router.push("/");
+        }, 8000);
+    };
+
 
     if (cargando) {
         return (
@@ -53,6 +85,24 @@ export default function CarritoPage() {
                         ← Seguir comprando
                     </Link>
                 </div>
+                {error && (
+                    <div className="mb-6 p-4 bg-red-50 border border-red-200 text-red-700 rounded-xl text-sm flex items-center justify-between">
+                        <span><strong>Error:</strong> {error}</span>
+                        <button
+                            type="button"
+                            onClick={() => setError(null)}
+                            className="text-red-500 hover:text-red-700 font-bold ml-4 cursor-pointer"
+                        >
+                            ✕
+                        </button>
+                    </div>
+                )}
+
+                {exito && (
+                    <div className="mb-6 p-4 bg-green-50 border border-green-200 text-green-700 rounded-xl text-sm font-medium">
+                        ✓ {exito} Redirigiendo al inicio...
+                    </div>
+                )}
 
                 {items.length === 0 ? (
                     /* Estado Vacío */
@@ -145,10 +195,12 @@ export default function CarritoPage() {
                                 </div>
 
                                 <button
+                                    onClick={handleFinalizarCompra}
+                                    disabled={procesando}
                                     type="button"
                                     className="px-6 py-3 bg-orange-500 hover:bg-orange-600 text-white font-semibold rounded-xl shadow-md shadow-orange-500/20 transition-all cursor-pointer"
                                 >
-                                    Finalizar compra
+                                    {procesando ? "Procesando..." : "Finalizar compra"}
                                 </button>
                             </div>
                         </div>
