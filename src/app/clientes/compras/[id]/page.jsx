@@ -1,5 +1,5 @@
 import CardCompra from "@/app/components/CardCompra";
-import { getVentas } from "@/lib/api"
+import { getVentas, getDetalleVenta } from "@/lib/api"
 
 import Link from "next/link"
 
@@ -13,8 +13,8 @@ export default async function ClientesPage({ params }) {
     const compras = Array.isArray(data) ? data : data?.ventas || [];
 
     const comprasUser = compras.filter(
-    (compra) => String(compra.cliente) === String(id)
-  );
+    (compra) => String(compra.cliente) === String(id));
+   
   return (
   <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
     {/* Encabezado y botón de volver */}
@@ -50,6 +50,7 @@ export default async function ClientesPage({ params }) {
       <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {comprasUser.map((compra) => (
           <li key={compra.id}>
+
             <CardCompra compra={compra} />
           </li>
         ))}

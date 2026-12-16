@@ -1,14 +1,12 @@
 # Falta
 
-**Cliente:**
-
-- Despues de cargar todo los productos en el carro poder ejecutar una venta y que se cargue la venta
-
 **Vendedor:**
 
-- Ver listado de clientes.
 - Cargar una venta.
+
 - Ver la ventas realizadas.
+- Ver el detalle de la venta
+
 - Estadisticas del comercio(producto mas vendido, etc)
 
 - Productos (CRUD)

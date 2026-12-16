@@ -1,7 +1,9 @@
-import { Carter_One } from "next/font/google";
+
 
 //clave para guardar el carrito en la local storage
 const CART_KEY = "carrito_productos"
+
+
 
 
 // Obtiene los productos guardados en el carrito.
@@ -81,6 +83,6 @@ export function removeProductoCarrito(id){
     localStorage.setItem(CART_KEY, JSON.stringify(nuevoCarrito))
 }
 
-export function clearCarrito(){
+export  function  clearCarrito(){
     localStorage.removeItem(CART_KEY)
 }

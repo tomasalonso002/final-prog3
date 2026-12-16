@@ -40,7 +40,7 @@ export default async function Home() {
                         <CardProduct
                             key={producto.id}
                             producto={producto}
-                            yaAgregado={[]}
+                            yaAgregado={null}
                             user={user}
                         />
                     ))}
