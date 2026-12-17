@@ -5,11 +5,11 @@
 - Cargar una venta.
 
 - Ver la ventas realizadas.
+
 - Ver el detalle de la venta
 
-- Estadisticas del comercio(producto mas vendido, etc)
 
-- Productos (CRUD)
+Si sobra tiempo
 - Categorias (CRUD)
 - Marcas(CRUD)
 
