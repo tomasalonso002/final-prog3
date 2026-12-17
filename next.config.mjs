@@ -9,6 +9,21 @@ const nextConfig = {
       },
     },
   },
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "media.mercado.com.ar",
+      },
+      {
+        protocol: "https",
+        hostname: "cloudfront-us-east-1.images.arcpublishing.com",
+      },
+      {
+        protocol: "https",
+        hostname: "dossier-api.s3.amazonaws.com",
+      },
+    ],
+  },
 };
-
 export default nextConfig;
