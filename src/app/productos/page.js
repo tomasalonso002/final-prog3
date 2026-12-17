@@ -1,6 +1,7 @@
 import { getProductos, getListaDeseos } from "@/lib/api";
 import { getUser } from "@/lib/auth-sever";
 import ListaProductos from "../components/ListaProductos";
+import Link from "next/link";
 
 export default async function ProductosPage() {
   const user = await getUser();
@@ -25,6 +26,12 @@ export default async function ProductosPage() {
 
   return (
     <div className="bg-white min-h-screen">
+      <div className="p-10">
+        
+        <Link href="productos/nuevoProducto" className="bg-green-700 rounded cursor-pointer hover:bg-green-600 text-amber-50 p-2">Agregar Producto</Link>
+        
+      </div>
+
       {error && (
         <div className="m-6 p-4 bg-red-50 border border-red-200 text-red-600 rounded-xl text-sm">
           Error: {error}

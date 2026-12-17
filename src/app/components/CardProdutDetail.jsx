@@ -1,7 +1,9 @@
 import Link from "next/link";
 import ButtonAddCarrito from "./ButtonAddCarrito";
 import ButtonAddListaDeseo from "./buttonAddListaDeseo";
+import ButtonDeleteProducto from "./ButtonDeleteProducto";
 import { getUser } from "@/lib/auth-sever";
+import ButtonUpdateProducto from "./ButtonUpdateProducto";
 
 export default async function CardProductDetail({ producto, yaAgregado }) {
     const user = await getUser();
@@ -38,11 +40,20 @@ export default async function CardProductDetail({ producto, yaAgregado }) {
                     
                     {/* Contenedor de Imagen */}
                     <div className="relative w-full md:w-1/2 bg-orange-50/40 flex items-center justify-center p-6 md:p-10 border-b md:border-b-0 md:border-r border-orange-100">
+                        
+                        {/* Botones flotantes de Vendedor (arriba a la izquierda, alineados) */}
+                        {user?.role?.toLowerCase() === 'vendedor' && (
+                            <div className="absolute top-4 left-4 z-10 flex items-center gap-3">
+                                <ButtonUpdateProducto productoId={producto.id} />
+                                <ButtonDeleteProducto productoId={producto.id} />
+                            </div>
+                        )}
+
                         {/* Botón flotante de Lista de Deseos */}
-                        {user?.role === "cliente" && (
-                        <div className="absolute top-4 right-4 z-10">
-                            <ButtonAddListaDeseo productoId={producto.id} yaAgregado={yaAgregado} />
-                        </div>
+                        {user?.role?.toLowerCase() === "cliente" && (
+                            <div className="absolute top-4 right-4 z-10">
+                                <ButtonAddListaDeseo productoId={producto.id} yaAgregado={yaAgregado} />
+                            </div>
                         )}
 
                         <img 
@@ -55,7 +66,6 @@ export default async function CardProductDetail({ producto, yaAgregado }) {
                     {/* Detalles del Producto */}
                     <div className="flex-auto p-6 md:p-10 flex flex-col justify-between bg-white">
                         <div>
-
                             {/* Título */}
                             <h1 className="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight">
                                 {producto.nombre}
@@ -84,7 +94,7 @@ export default async function CardProductDetail({ producto, yaAgregado }) {
 
                         {/* Acciones y envío */}
                         <div className="mt-8 pt-6 border-t border-gray-100">
-                            {user?.role === "cliente" && (
+                            {user?.role?.toLowerCase() === "cliente" && (
                                 <div className="mb-4">
                                     <ButtonAddCarrito producto={producto} />
                                 </div>
@@ -102,6 +112,3 @@ export default async function CardProductDetail({ producto, yaAgregado }) {
         </div>
     );
 }
-
-
-
