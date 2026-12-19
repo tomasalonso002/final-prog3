@@ -22,15 +22,17 @@ export default async function Home() {
     }
 
     return (
-        <div>
+        <div className="bg-white">
             <div className="pt-1">
                 <Carrousel />
             </div>
+            <div className="bg-white">
+                <SectionPromocionesBancarias />
 
-            <SectionPromocionesBancarias />
+            </div>
             <section className="py-8">
                 <div className="flex justify-center">
-                  <h2 className="text-2xl font-bold px-6 mb-4">
+                  <h2 className="text-2xl font-bold text-black px-6 mb-4 ">
                       Productos Destacados MÁS VENDIDOS
                   </h2>
                 </div>
