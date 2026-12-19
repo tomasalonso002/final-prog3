@@ -5,7 +5,8 @@ import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { registerSchema } from "../validacion/registerSchema"
-import { registerClienteAction } from "../actions/actions"
+import { registerClienteAction } from "../actions/autenticacionActions"
+
 
 export default function RegisterForm(){
     
