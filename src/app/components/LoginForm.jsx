@@ -80,10 +80,10 @@ export default function LoginForm(){
       {/* Enlace a Registro */}
       <p className="text-sm text-center text-gray-500 dark:text-gray-400 pt-1">
         ¿No tenés cuenta?{" "}
-        <a  href="/register" 
+        <Link  href="/register" 
           className="font-semibold text-orange-600 hover:text-orange-700 hover:underline dark:text-orange-500 dark:hover:text-orange-400 transition-colors">
           Crear cuenta
-        </a>
+        </Link>
       </p>
     </form>
   </div>

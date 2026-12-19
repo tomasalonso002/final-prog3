@@ -1,5 +1,6 @@
 import "server-only";
 import { getToken } from "./auth-sever";
+import { redirect } from "next/navigation";
 
 
 export const API_URL = process.env.NEXT_PUBLIC_API_URL;
@@ -40,6 +41,12 @@ async function authHeaders(extra = {}) {
     ...extra,
   };
 }
+// Redirige a /login si el token venció (excepto cuando se está intentando iniciar sesión)
+function checkUnauthorized(res, path) {
+  if (res.status === 401 && path !== ENDPOINTS.login) {
+    redirect("/login");
+  }
+}
 
 // GET para un solo registro por ID (Detail)
 async function retrieve(path, id) {
@@ -47,7 +54,8 @@ async function retrieve(path, id) {
     headers: await authHeaders(),
     cache: "no-store",
   });
-  
+
+  checkUnauthorized(res, path);
   if (res.status === 404) return null; // Si no existe, devolvemos null limpiamente
   if (!res.ok) throw new Error(`Error ${res.status} al obtener detalle en ${path}`);
   
@@ -66,6 +74,7 @@ async function list(path) {
       headers,
       cache: "no-store",
     });
+    checkUnauthorized(res, path);
     if (!res.ok) throw new Error(`La API respondió ${res.status} en ${path}`);
     const data = await res.json();
 
@@ -83,6 +92,7 @@ async function create(path, body) {
     headers: await authHeaders(),
     body: JSON.stringify(body),
   });
+  checkUnauthorized(res, path);
   if (!res.ok) {
     const errorData = await res.json().catch(() => ({}));
     console.log("DETALLE DEL 400 DE DJANGO:", errorData);
@@ -103,6 +113,7 @@ async function update(path, id, body) {
     headers: await authHeaders(),
     body: JSON.stringify(body),
   });
+  checkUnauthorized(res, path);
   if (!res.ok) throw new Error(`Error ${res.status} al actualizar en ${path}`);
   return res.json();
 }
@@ -114,6 +125,7 @@ async function postAction(path, id, actionName, body = {}) {
     headers: await authHeaders(),
     body: JSON.stringify(body),
   });
+  checkUnauthorized(res, path);
   if (!res.ok) throw new Error(`Error ${res.status} en ${actionName}`);
   return res.json();
 }
@@ -149,3 +161,4 @@ export const getVentas = ()=> list(ENDPOINTS.ventaGet)
 export const getDetalleVenta = () => list(ENDPOINTS.detalleVentaGet)
 export const postVenta = (data) => create(ENDPOINTS.venta, data)
 export const postDetalleVenta = (data) => create(ENDPOINTS.detalleVenta, data)
+export const updateVenta = (ventaId, data)=>update(ENDPOINTS.venta, ventaId, data)

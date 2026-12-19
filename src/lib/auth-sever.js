@@ -6,9 +6,23 @@ export async function getToken() {
   return (await cookies()).get("access")?.value;
 }
 
+function isTokenExpired(token) {
+  try {
+    const payload = JSON.parse(
+      Buffer.from(token.split(".")[1], "base64url").toString("utf-8")
+    );
+    // exp viene en segundos y Date.now() en milisegundos
+    return !payload.exp || Date.now() >= payload.exp * 1000;
+  } catch {
+    return true;
+  }
+}
+
 export async function requireToken() {
   const token = await getToken();
-  if (!token) redirect("/login");
+  if (!token || isTokenExpired(token)) {
+    redirect("/login"); // <-- Cambia "/login" si tu ruta de inicio auth es otra
+  }
   return token;
 }
 
