@@ -22,9 +22,9 @@ export default async function misCompras() {
   });
 
   return(
-    <div>
+    <div className="min-h-screen bg-white p-5">
         <div className="p-5">
-            <h2 className="flex justify-center text-3xl">Mis compras realizadas</h2>
+            <h2 className="flex justify-center text-3xl text-black">Mis compras realizadas</h2>
         </div>
         <div>
         {comprasUser.length === 0 ? (
