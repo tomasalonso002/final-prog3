@@ -114,16 +114,42 @@ https://final-prog3-eta.vercel.app/clientes
 ![Clientes](./public/img/readme/vendedor/clientes.png)
 
 
-### Vista de Vendedor
-
-
-
-
-
-
 Rol Cliente:
+**Inicio**
+https://final-prog3-eta.vercel.app/
+
+![Inicio](./public/img/readme/cliente/inicio-cliente-1.png)
+
+**Productos**
+https://final-prog3-eta.vercel.app/productos
+
+![Productos](./public/img/readme/cliente/productos-cliente.png)
+
+**Detalle Producto**
+https://final-prog3-eta.vercel.app/productos/16
+
+![Detalle Productos](./public/img/readme/cliente/producto-detalle.png)
+
+**Carrito**
+https://final-prog3-eta.vercel.app/carrito
+
+![Carrito](./public/img/readme/cliente/carrito.png)
 
 
+**Lista Deseos**
+https://final-prog3-eta.vercel.app/productos/deseos
+
+![Lista Deseo](./public/img/readme/cliente/mi-lista-deseos.png)
+
+**Mis compras**
+https://final-prog3-eta.vercel.app/miscompras
+
+![Mis Compras](./public/img/readme/cliente/mis-compras.png)
+
+**Detalle Compra**
+https://final-prog3-eta.vercel.app/miscompras/1
+
+![Detalle compra](./public/img/readme/cliente/detalle-compra.png)
 
 
 
