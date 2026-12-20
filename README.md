@@ -68,50 +68,50 @@ Rol Vendedor:
 https://final-prog3-eta.vercel.app/
 
 
-![Inicio vendedor 1](./public/img/img-readme/vendedor/inicio-vendedor-1.png)
-![Inicio vendedor 2](./public/img/img-readme/vendedor/inicio-vendedor-2.png)
+![Inicio vendedor 1](./public/img/readme/vendedor/inicio-vendedor-1.png)
+![Inicio vendedor 2](./public/img/readme/vendedor/inicio-vendedor-2.png)
 
 
 **Productos**
 https://final-prog3-eta.vercel.app/productos
 
 
-![Productos vendedor](./public/img/img-readme/vendedor/productos-vendedor.png)
+![Productos vendedor](./public/img/readme/vendedor/productos-vendedor.png)
 
 
 **Detalle Producto**
 https://final-prog3-eta.vercel.app/productos/16
 
 
-![Detalle de producto vendedor](./public/img/img-readme/vendedor/producto-detalle-vendedor.png)
+![Detalle de producto vendedor](./public/img/readme/vendedor/producto-detalle-vendedor.png)
 
 
 **Editar Producto**
 https://final-prog3-eta.vercel.app/productos/16/editar
 
 
-![Editar producto](./public/img/img-readme/vendedor/editar-producto.png)
+![Editar producto](./public/img/readme/vendedor/editar-producto.png)
 
 
 **Cargar Producto**
 https://final-prog3-eta.vercel.app/productos/nuevoProducto
 
 
-![Cargar producto](./public/img/img-readme/vendedor/cargar-producto.png)
+![Cargar producto](./public/img/readme/vendedor/cargar-producto.png)
 
 
 **Ventas**
 https://final-prog3-eta.vercel.app/ventas
 
 
-![Ventas](./public/img/img-readme/vendedor/ventas.png)
+![Ventas](./public/img/readme/vendedor/ventas.png)
 
 
 **Clientes**
 https://final-prog3-eta.vercel.app/clientes
 
 
-![Clientes](./public/img/img-readme/vendedor/clientes.png)
+![Clientes](./public/img/readme/vendedor/clientes.png)
 
 
 ### Vista de Vendedor
